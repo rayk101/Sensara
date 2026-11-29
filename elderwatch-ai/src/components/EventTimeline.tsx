@@ -1,5 +1,7 @@
 "use client";
 
+import { apiFetch as fetch } from "@/lib/apiClient";
+
 import { useState, useEffect } from "react";
 import { residentDisplayName } from "@/lib/residentDisplay";
 import type { SafetyEvent } from "@/lib/types";

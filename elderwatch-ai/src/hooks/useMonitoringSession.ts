@@ -1,4 +1,6 @@
 "use client";
+
+import { apiFetch as fetch } from "@/lib/apiClient";
 import { useEffect, useState } from "react";
 export function useMonitoringSession(residentId: string | undefined, enabled: boolean, source: "live_camera" | "multi_feed_demo", deviceId: string, restartKey = 0) {
   const contextKey = `${source}:${deviceId}:${restartKey}`;

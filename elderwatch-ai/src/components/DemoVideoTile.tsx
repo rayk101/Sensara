@@ -1,5 +1,7 @@
 "use client";
 
+import { apiFetch as fetch } from "@/lib/apiClient";
+
 import { useRef, useState, useEffect } from "react";
 import { useVideoPose } from "@/hooks/useVideoPose";
 import { POSE_CONNECTIONS } from "@/lib/poseHelpers";

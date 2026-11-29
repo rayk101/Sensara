@@ -1,5 +1,7 @@
 "use client";
 
+import { apiFetch as fetch } from "@/lib/apiClient";
+
 import { useState, useRef, useEffect, useCallback, useId } from "react";
 import type { ResidentProfile, SafetyEvent } from "@/lib/types";
 

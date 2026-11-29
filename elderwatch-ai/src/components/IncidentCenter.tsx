@@ -1,4 +1,6 @@
 "use client";
+
+import { apiFetch as fetch } from "@/lib/apiClient";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { SafetyEvent } from "@/lib/types";
 import EventTimeline, { type IncidentNotice } from "./EventTimeline";

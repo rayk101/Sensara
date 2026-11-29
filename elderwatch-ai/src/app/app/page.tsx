@@ -1,5 +1,7 @@
 "use client";
 
+import { apiFetch as fetch } from "@/lib/apiClient";
+
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import PoseCamera from "@/components/PoseCamera";
 import { DEFAULT_SAFE_ZONE, clampSafeZone } from "@/lib/poseHelpers";
@@ -7,7 +9,6 @@ import { usePoseDetection } from "@/hooks/usePoseDetection";
 import { useResidentMonitor } from "@/hooks/useResidentMonitor";
 import { useMonitoringSession } from "@/hooks/useMonitoringSession";
 import IncidentCenter from "@/components/IncidentCenter";
-import SignIn from "@/components/SignIn";
 import { useVideoRecorder, type LiveCaptureTrigger } from "@/hooks/useVideoRecorder";
 import RecordingNotice from "@/components/RecordingNotice";
 import AudioMonitor from "@/components/AudioMonitor";
@@ -39,7 +40,6 @@ export default function Dashboard() {
   const [selectedResidentId, setSelectedResidentId] = useState("resident_001");
   const [isPaused, setIsPaused] = useState(true);
   const [liveAudioEnabled, setLiveAudioEnabled] = useState(false);
-  const [authRequired, setAuthRequired] = useState(false);
   const [patientError, setPatientError] = useState("");
   const [patientLoadAttempt, setPatientLoadAttempt] = useState(0);
   const [demoIncidents, setDemoIncidents] = useState<Record<string, string | null>>({});
@@ -67,8 +67,7 @@ export default function Dashboard() {
     setPatientError("");
     fetch("/api/residents", { signal: controller.signal })
       .then(async response => {
-        if (response.status === 401) { if (!disposed) setAuthRequired(true); return null; }
-        if (!response.ok) throw new Error("The patient database is temporarily unreachable. Please retry in a moment.");
+        if (!response.ok) throw new Error("The demo could not load. Please retry in a moment.");
         return response.json();
       })
       .then(data => {
@@ -77,7 +76,7 @@ export default function Dashboard() {
         if (active.length) {
           setResidents(active);
           setSelectedResidentId(id => active.some(resident => resident.id === id) ? id : active[0].id);
-        } else setPatientError("No active residents are assigned to this account.");
+        } else setPatientError("No demo residents are available.");
       })
       .catch((error: unknown) => {
         if (!disposed) setPatientError(controller.signal.aborted ? "Loading took too long. Please retry." : error instanceof Error ? error.message : "Could not reach the server.");
@@ -96,10 +95,9 @@ export default function Dashboard() {
     } else setIsPaused(paused => !paused);
   };
 
-  if (authRequired) return <SignIn />;
   if (!selectedResident) return <main className="connection-screen"><section>
     <h1>Sensara</h1>
-    <p role={patientError ? "alert" : "status"}>{patientError || "Connecting to resident records…"}</p>
+    <p role={patientError ? "alert" : "status"}>{patientError || "Opening the demo…"}</p>
     {patientError && <button className="quiet-button" onClick={() => setPatientLoadAttempt(attempt => attempt + 1)}>Retry connection</button>}
   </section></main>;
 
@@ -133,7 +131,8 @@ export default function Dashboard() {
           {demo.anyRunning ? "Pause feeds" : "Start feeds"}
         </button>}
       </div>
-      <p id="monitoring-consent" className="sr-only">Starting a feed enables monitoring, critical incident recordings and configured alerts.</p>
+      <p className="demo-notice">Interactive demo with fictional residents. History stays in this tab until you refresh. External alerts and cloud recording are off.</p>
+      <p id="monitoring-consent" className="sr-only">Starting a feed enables local pose tracking and adds observations to this demo session.</p>
       <div className={`command-layout${mainTab === "reports" ? " command-layout--reports" : mainTab === "live-camera" ? " command-layout--live" : ""}`}>
         <div className="command-feeds" hidden={mainTab === "reports"}>
           <div hidden={mainTab !== "multi-feed"}>

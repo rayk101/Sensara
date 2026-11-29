@@ -81,10 +81,10 @@ test("Command Center counts current detections and retains notifications after r
     assert.equal(count(), "0 open");
     assert.deepEqual(names(), []);
     assert.equal(requests.length, 0, "Paused feeds do not fetch or replay saved incidents");
-    await start("Eleanor Brooks", 0);
+    await start("Robert Hayes", 0);
     assert.equal(count(), "1 open");
     assert.deepEqual(names(), [first.residentName]);
-    await start("Robert Hayes", 1);
+    await start("Eleanor Brooks", 1);
     assert.equal(count(), "2 open");
     assert.deepEqual(new Set(names()), new Set([first.residentName, second.residentName]));
     await act(async () => workers[0].emit({ type: "pose", time: .2, landmarks: pose() }));

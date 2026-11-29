@@ -1,5 +1,7 @@
 "use client";
 
+import { apiFetch as fetch } from "@/lib/apiClient";
+
 import { useRef, useState, useCallback, useEffect } from "react";
 import { DEFAULT_SAFE_ZONE } from "@/lib/poseHelpers";
 import { analyzePoseWindow, POSE_POLICY, type PoseFrame, type PoseDiagnostics } from "@/lib/poseEvidence";

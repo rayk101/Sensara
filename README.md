@@ -2,6 +2,12 @@
 
 Visual and audio monitoring prototype, originally built at KeanUHacks. Uses fictional residents for demonstrations. Heuristic detections require human review; demonstration success does not establish clinical reliability or production readiness.
 
+## Public demo
+
+`/app` opens directly into the demo without a staff login. It uses fictional residents, the bundled videos and the existing browser pose classifier. Each browser tab has its own temporary sessions, incident history, response actions and notes; refreshing clears them. Live Camera still requires browser permission. External messaging, audio-provider calls and cloud recording are disabled in this public experience. The server API routes retain staff authentication and do not expose database records to demo visitors.
+
+The landing page remains at `/`, and its demo links open `/app`. No environment variables are needed for the public demo. The backend setup below applies to authenticated API use.
+
 ## Run locally
 
 Requires Node 22+, npm, and the configured MongoDB Atlas replica set. Your private settings are in `elderwatch-ai/.env.local`; keep that file out of Git. On a fresh checkout copy `.env.local.example` only if `.env.local` does not exist.
